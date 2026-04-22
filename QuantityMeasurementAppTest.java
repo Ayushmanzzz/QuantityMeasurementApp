@@ -8,86 +8,78 @@ public class QuantityMeasurementAppTest {
     private static final double EPS = 1e-6;
 
     @Test
-    void testFeetToInches() {
-        assertEquals(12.0, QuantityMeasurementApp.convert(1.0,
-                QuantityMeasurementApp.LengthUnit.FEET,
-                QuantityMeasurementApp.LengthUnit.INCH), EPS);
+    void testFeetPlusFeet() {
+        var r = new QuantityMeasurementApp.QuantityLength(1.0, QuantityMeasurementApp.LengthUnit.FEET)
+                .add(new QuantityMeasurementApp.QuantityLength(2.0, QuantityMeasurementApp.LengthUnit.FEET));
+
+        assertEquals(3.0,
+                r.convertTo(QuantityMeasurementApp.LengthUnit.FEET).getValue(),
+                EPS);
     }
 
     @Test
-    void testInchesToFeet() {
-        assertEquals(2.0, QuantityMeasurementApp.convert(24.0,
-                QuantityMeasurementApp.LengthUnit.INCH,
-                QuantityMeasurementApp.LengthUnit.FEET), EPS);
+    void testFeetPlusInches() {
+        var r = new QuantityMeasurementApp.QuantityLength(1.0, QuantityMeasurementApp.LengthUnit.FEET)
+                .add(new QuantityMeasurementApp.QuantityLength(12.0, QuantityMeasurementApp.LengthUnit.INCH));
+
+        assertEquals(2.0,
+                r.convertTo(QuantityMeasurementApp.LengthUnit.FEET).getValue(),
+                EPS);
     }
 
     @Test
-    void testYardToInches() {
-        assertEquals(36.0, QuantityMeasurementApp.convert(1.0,
-                QuantityMeasurementApp.LengthUnit.YARD,
-                QuantityMeasurementApp.LengthUnit.INCH), EPS);
+    void testInchPlusFeet() {
+        var r = new QuantityMeasurementApp.QuantityLength(12.0, QuantityMeasurementApp.LengthUnit.INCH)
+                .add(new QuantityMeasurementApp.QuantityLength(1.0, QuantityMeasurementApp.LengthUnit.FEET));
+
+        assertEquals(24.0,
+                r.convertTo(QuantityMeasurementApp.LengthUnit.INCH).getValue(),
+                EPS);
     }
 
     @Test
-    void testInchesToYard() {
-        assertEquals(2.0, QuantityMeasurementApp.convert(72.0,
-                QuantityMeasurementApp.LengthUnit.INCH,
-                QuantityMeasurementApp.LengthUnit.YARD), EPS);
+    void testYardPlusFeet() {
+        var r = new QuantityMeasurementApp.QuantityLength(1.0, QuantityMeasurementApp.LengthUnit.YARD)
+                .add(new QuantityMeasurementApp.QuantityLength(3.0, QuantityMeasurementApp.LengthUnit.FEET));
+
+        assertEquals(2.0,
+                r.convertTo(QuantityMeasurementApp.LengthUnit.YARD).getValue(),
+                EPS);
     }
 
     @Test
-    void testCmToInches() {
-        assertEquals(1.0, QuantityMeasurementApp.convert(2.54,
-                QuantityMeasurementApp.LengthUnit.CM,
-                QuantityMeasurementApp.LengthUnit.INCH), EPS);
-    }
+    void testCmPlusInch() {
+        var r = new QuantityMeasurementApp.QuantityLength(2.54, QuantityMeasurementApp.LengthUnit.CM)
+                .add(new QuantityMeasurementApp.QuantityLength(1.0, QuantityMeasurementApp.LengthUnit.INCH));
 
-    @Test
-    void testFeetToYard() {
-        assertEquals(2.0, QuantityMeasurementApp.convert(6.0,
-                QuantityMeasurementApp.LengthUnit.FEET,
-                QuantityMeasurementApp.LengthUnit.YARD), EPS);
-    }
-
-    @Test
-    void testRoundTrip() {
-        double v = 5.0;
-        double result = QuantityMeasurementApp.convert(
-                QuantityMeasurementApp.convert(v,
-                        QuantityMeasurementApp.LengthUnit.FEET,
-                        QuantityMeasurementApp.LengthUnit.INCH),
-                QuantityMeasurementApp.LengthUnit.INCH,
-                QuantityMeasurementApp.LengthUnit.FEET
-        );
-        assertEquals(v, result, EPS);
+        assertEquals(5.08,
+                r.convertTo(QuantityMeasurementApp.LengthUnit.CM).getValue(),
+                EPS);
     }
 
     @Test
     void testZero() {
-        assertEquals(0.0, QuantityMeasurementApp.convert(0.0,
-                QuantityMeasurementApp.LengthUnit.FEET,
-                QuantityMeasurementApp.LengthUnit.INCH), EPS);
+        var r = new QuantityMeasurementApp.QuantityLength(5.0, QuantityMeasurementApp.LengthUnit.FEET)
+                .add(new QuantityMeasurementApp.QuantityLength(0.0, QuantityMeasurementApp.LengthUnit.INCH));
+
+        assertEquals(5.0,
+                r.convertTo(QuantityMeasurementApp.LengthUnit.FEET).getValue(),
+                EPS);
     }
 
     @Test
     void testNegative() {
-        assertEquals(-12.0, QuantityMeasurementApp.convert(-1.0,
-                QuantityMeasurementApp.LengthUnit.FEET,
-                QuantityMeasurementApp.LengthUnit.INCH), EPS);
+        var r = new QuantityMeasurementApp.QuantityLength(5.0, QuantityMeasurementApp.LengthUnit.FEET)
+                .add(new QuantityMeasurementApp.QuantityLength(-2.0, QuantityMeasurementApp.LengthUnit.FEET));
+
+        assertEquals(3.0,
+                r.convertTo(QuantityMeasurementApp.LengthUnit.FEET).getValue(),
+                EPS);
     }
 
     @Test
-    void testInvalidUnit() {
-        assertThrows(IllegalArgumentException.class, () ->
-                QuantityMeasurementApp.convert(1.0, null,
-                        QuantityMeasurementApp.LengthUnit.FEET));
-    }
-
-    @Test
-    void testNaN() {
-        assertThrows(IllegalArgumentException.class, () ->
-                QuantityMeasurementApp.convert(Double.NaN,
-                        QuantityMeasurementApp.LengthUnit.FEET,
-                        QuantityMeasurementApp.LengthUnit.INCH));
+    void testNull() {
+        var q = new QuantityMeasurementApp.QuantityLength(1.0, QuantityMeasurementApp.LengthUnit.FEET);
+        assertThrows(IllegalArgumentException.class, () -> q.add(null));
     }
 }
