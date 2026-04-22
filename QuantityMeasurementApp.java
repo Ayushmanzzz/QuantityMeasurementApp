@@ -28,7 +28,9 @@ public class QuantityMeasurementApp {
         private final LengthUnit unit;
 
         public QuantityLength(double value, LengthUnit unit) {
-            if (unit == null || !Double.isFinite(value)) throw new IllegalArgumentException();
+            if (unit == null || !Double.isFinite(value)) {
+                throw new IllegalArgumentException();
+            }
             this.value = value;
             this.unit = unit;
         }
@@ -59,6 +61,13 @@ public class QuantityMeasurementApp {
             return new QuantityLength(result, this.unit);
         }
 
+        public QuantityLength add(QuantityLength other, LengthUnit targetUnit) {
+            if (other == null || targetUnit == null) throw new IllegalArgumentException();
+            double sumFeet = this.toFeet() + other.toFeet();
+            double result = targetUnit.fromFeet(sumFeet);
+            return new QuantityLength(result, targetUnit);
+        }
+
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
@@ -74,8 +83,9 @@ public class QuantityMeasurementApp {
     }
 
     public static void main(String[] args) {
-        var q1 = new QuantityLength(1.0, LengthUnit.FEET);
-        var q2 = new QuantityLength(12.0, LengthUnit.INCH);
-        System.out.println(q1.add(q2));
+        var a = new QuantityLength(1.0, LengthUnit.FEET);
+        var b = new QuantityLength(12.0, LengthUnit.INCH);
+
+        System.out.println(a.add(b, LengthUnit.YARD));
     }
 }
