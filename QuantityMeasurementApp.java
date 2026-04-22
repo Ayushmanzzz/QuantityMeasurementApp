@@ -17,6 +17,10 @@ public class QuantityMeasurementApp {
         public double toFeet(double value) {
             return value * toFeet;
         }
+
+        public double fromFeet(double feetValue) {
+            return feetValue / toFeet;
+        }
     }
 
     static class QuantityLength {
@@ -24,13 +28,20 @@ public class QuantityMeasurementApp {
         private final LengthUnit unit;
 
         public QuantityLength(double value, LengthUnit unit) {
-            if (unit == null) throw new IllegalArgumentException();
+            if (unit == null || !Double.isFinite(value)) throw new IllegalArgumentException();
             this.value = value;
             this.unit = unit;
         }
 
         private double toFeet() {
             return unit.toFeet(value);
+        }
+
+        public QuantityLength convertTo(LengthUnit targetUnit) {
+            if (targetUnit == null) throw new IllegalArgumentException();
+            double feet = this.toFeet();
+            double converted = targetUnit.fromFeet(feet);
+            return new QuantityLength(converted, targetUnit);
         }
 
         @Override
@@ -40,11 +51,23 @@ public class QuantityMeasurementApp {
             QuantityLength other = (QuantityLength) obj;
             return Double.compare(this.toFeet(), other.toFeet()) == 0;
         }
+
+        @Override
+        public String toString() {
+            return value + " " + unit;
+        }
+    }
+
+    public static double convert(double value, LengthUnit source, LengthUnit target) {
+        if (source == null || target == null || !Double.isFinite(value)) {
+            throw new IllegalArgumentException();
+        }
+        double feet = source.toFeet(value);
+        return target.fromFeet(feet);
     }
 
     public static void main(String[] args) {
-        var q1 = new QuantityLength(1.0, LengthUnit.YARD);
-        var q2 = new QuantityLength(3.0, LengthUnit.FEET);
-        System.out.println(q1.equals(q2));
+        System.out.println(convert(1.0, LengthUnit.FEET, LengthUnit.INCH));
+        System.out.println(convert(3.0, LengthUnit.YARD, LengthUnit.FEET));
     }
 }
